@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>KALEIDO SOLENOID – 2D Space Puzzle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Background / Main Game Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- Top Gameplay HUD -->
+    <header id="hud" class="hud hidden">
+      <div class="hud-left">
+        <div class="hud-badge">
+          <span class="hud-label">LEVEL</span>
+          <span id="hudLevel" class="hud-value">1 / 15</span>
+        </div>
+        <div class="hud-badge hud-level-name-badge">
+          <span id="hudLevelName" class="hud-value-sm">First Light</span>
+        </div>
+        <div class="hud-badge">
+          <span class="hud-label">SCORE</span>
+          <span id="hudScore" class="hud-value">0</span>
+        </div>
+        <div class="hud-badge">
+          <span class="hud-label">TIME</span>
+          <span id="hudTime" class="hud-value">02:00</span>
+        </div>
+      </div>
+
+      <div class="hud-center">
+        <div class="energy-wrap">
+          <div class="energy-header">
+            <span class="hud-label">ENERGY</span>
+            <span id="hudEnergyText" class="hud-value-xs">100 / 100</span>
+          </div>
+          <div class="energy-bar-bg">
+            <div id="hudEnergyFill" class="energy-bar-fill"></div>
+          </div>
+        </div>
+
+        <div class="hud-badge tide-badge" id="hudTideBadge">
+          <span class="hud-label">TIDE</span>
+          <span id="hudTide" class="hud-value tide-calm">CALM</span>
+          <div class="tide-timer-bg"><div id="hudTideTimer" class="tide-timer-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div class="hud-badge">
+          <span class="hud-label">TARGETS</span>
+          <span id="hudTargets" class="hud-value">0 / 1</span>
+        </div>
+        <div class="hud-badge">
+          <span class="hud-label">LIVES</span>
+          <span id="hudLives" class="hud-value lives-hearts">♥♥♥</span>
+        </div>
+        <button id="btnHudSound" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+        <button id="btnHudRestart" class="icon-btn" title="Restart Level (R)" aria-label="Restart Level">↻</button>
+        <button id="btnHudPause" class="icon-btn" title="Pause (P)" aria-label="Pause">⏸</button>
+      </div>
+    </header>
+
+    <!-- Bottom Gameplay Action Bar -->
+    <div id="actionBar" class="action-bar hidden">
+      <div id="levelHintBanner" class="hint-banner">
+        Select a shard, aim with ◀/▶, move with ▲/▼ or drag, press SPACE to fire!
+      </div>
+      <div class="controls-cluster">
+        <div class="shard-controls">
+          <button id="btnPrevShard" class="ctrl-btn" title="Previous Shard">Shard ◀</button>
+          <button id="btnRotateLeft" class="ctrl-btn" title="Rotate Left (Arrow Left)">↺</button>
+          <button id="btnMoveIn" class="ctrl-btn" title="Move Inward (Arrow Down)">▼</button>
+          <button id="btnMoveOut" class="ctrl-btn" title="Move Outward (Arrow Up)">▲</button>
+          <button id="btnRotateRight" class="ctrl-btn" title="Rotate Right (Arrow Right)">↻</button>
+          <button id="btnNextShard" class="ctrl-btn" title="Next Shard">▶ Shard</button>
+        </div>
+        <button id="btnFirePulse" class="pulse-btn" title="Activate Solenoid Pulse (Space)">
+          <span class="pulse-ring"></span>
+          <span>ACTIVATE PULSE</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN MENU OVERLAY -->
+    <section id="screenMenu" class="overlay active">
+      <div class="glass-panel menu-panel">
+        <div class="logo-emblem" aria-hidden="true">
+          <div class="emblem-ring r1"></div>
+          <div class="emblem-ring r2"></div>
+          <div class="emblem-core"></div>
+        </div>
+        <p class="subtitle-tag">SYMMETRY-SHARD SPACE PUZZLE</p>
+        <h1 class="game-title">KALEIDO SOLENOID</h1>
+        <p class="menu-desc">
+          Align crystalline symmetry shards inside cosmic stained-glass rose windows.
+          Channel solenoid energy pulses through shifting Ebb &amp; Flood tides to unlock every pin-lock in sequence.
+        </p>
+        <div class="menu-buttons">
+          <button id="btnPlay" class="btn btn-primary btn-lg">PLAY GAME</button>
+          <button id="btnLevelSelect" class="btn btn-secondary">LEVEL SELECTION</button>
+          <button id="btnInstructions" class="btn btn-secondary">INSTRUCTIONS</button>
+          <button id="btnSettings" class="btn btn-secondary">SETTINGS</button>
+          <button id="btnMenuSound" class="btn btn-outline">SOUND: ON</button>
+        </div>
+        <div class="menu-footer">
+          <span>Press <strong>ENTER</strong> to Play</span>
+          <span>•</span>
+          <span id="menuProgressText">Unlocked: 1 / 15</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL SELECTION OVERLAY -->
+    <section id="screenLevels" class="overlay">
+      <div class="glass-panel levels-panel">
+        <div class="panel-header">
+          <h2>SELECT SECTOR</h2>
+          <button id="btnLevelsBack" class="btn btn-outline btn-sm">BACK (ESC)</button>
+        </div>
+        <div id="levelsGrid" class="levels-grid"></div>
+      </div>
+    </section>
+
+    <!-- INSTRUCTIONS OVERLAY -->
+    <section id="screenInstructions" class="overlay">
+      <div class="glass-panel info-panel">
+        <div class="panel-header">
+          <h2>HOW TO PLAY</h2>
+          <button id="btnInstrBack" class="btn btn-outline btn-sm">BACK (ESC)</button>
+        </div>
+        <div class="instructions-content">
+          <div class="instr-card">
+            <h3>1. Align Symmetry Shards</h3>
+            <p>Click a crystal shard (or use <strong>Tab</strong> / Shard buttons) to select it. Rotate it with <strong>Arrow Left / Right</strong> (or drag its outer ring) and adjust its radial position with <strong>Arrow Up / Down</strong> (or drag the shard).</p>
+          </div>
+          <div class="instr-card">
+            <h3>2. Fire Solenoid Pulses</h3>
+            <p>Press <strong>Spacebar</strong> or click <strong>ACTIVATE PULSE</strong> to launch an energy pulse from the central solenoid through your selected shard toward the numbered pin-lock targets.</p>
+          </div>
+          <div class="instr-card">
+            <h3>3. Follow the Sequence</h3>
+            <p>Pin-locks must be activated in numerical order (<strong>1 → 2 → 3…</strong>). Look for the bright pulsing <strong>NEXT</strong> target. Hitting locked targets or barriers wastes energy and lives.</p>
+          </div>
+          <div class="instr-card">
+            <h3>4. Master Ebb &amp; Flood Tides</h3>
+            <p>Watch the <strong>TIDE</strong> indicator! <strong>EBB</strong> curves pulses clockwise; <strong>FLOOD</strong> curves them counter-clockwise. Compensate your shard angle before firing.</p>
+          </div>
+          <div class="instr-card">
+            <h3>5. Shortcuts</h3>
+            <p><strong>Space</strong>: Fire Pulse &nbsp;|&nbsp; <strong>P</strong>: Pause &nbsp;|&nbsp; <strong>R</strong>: Restart Level &nbsp;|&nbsp; <strong>Enter</strong>: Start / Continue &nbsp;|&nbsp; <strong>Esc</strong>: Main Menu</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS OVERLAY -->
+    <section id="screenSettings" class="overlay">
+      <div class="glass-panel settings-panel">
+        <div class="panel-header">
+          <h2>SETTINGS</h2>
+          <button id="btnSettingsBack" class="btn btn-outline btn-sm">BACK (ESC)</button>
+        </div>
+        <div class="settings-list">
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Sound Effects</div>
+              <div class="setting-sub">Solenoid pulses, crystal chimes &amp; alerts</div>
+            </div>
+            <button id="btnToggleSfx" class="btn btn-secondary btn-sm">ON</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Ambient Space Music</div>
+              <div class="setting-sub">Procedural cosmic synth pad</div>
+            </div>
+            <button id="btnToggleMusic" class="btn btn-secondary btn-sm">ON</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Aim Trajectory Guide</div>
+              <div class="setting-sub">Show initial crystal beam preview</div>
+            </div>
+            <button id="btnToggleGuide" class="btn btn-secondary btn-sm">ON</button>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-title">Reset Progress</div>
+              <div class="setting-sub">Clear unlocked levels and high scores</div>
+            </div>
+            <button id="btnResetProgress" class="btn btn-danger btn-sm">RESET</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAUSE OVERLAY -->
+    <section id="screenPause" class="overlay">
+      <div class="glass-panel modal-panel">
+        <h2>PAUSED</h2>
+        <p id="pauseLevelInfo" class="modal-sub">Level 1 – First Light</p>
+        <div class="modal-buttons">
+          <button id="btnResume" class="btn btn-primary">RESUME (P)</button>
+          <button id="btnPauseRestart" class="btn btn-secondary">RESTART LEVEL (R)</button>
+          <button id="btnPauseMenu" class="btn btn-outline">MAIN MENU (ESC)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEVEL COMPLETED OVERLAY -->
+    <section id="screenComplete" class="overlay">
+      <div class="glass-panel modal-panel complete-panel">
+        <div class="badge-complete">SECTOR SYNCHRONIZED</div>
+        <h2>LEVEL COMPLETED</h2>
+        <p id="completeLevelName" class="modal-sub">Level 1 – First Light</p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">SCORE</span>
+            <span id="completeScore" class="stat-val">1200</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">TIME</span>
+            <span id="completeTime" class="stat-val">00:24</span>
+          </div>
+        </div>
+        <div class="modal-buttons">
+          <button id="btnNextLevel" class="btn btn-primary">NEXT LEVEL (ENTER)</button>
+          <button id="btnReplayLevel" class="btn btn-secondary">REPLAY (R)</button>
+          <button id="btnCompleteMenu" class="btn btn-outline">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAME OVER OVERLAY -->
+    <section id="screenGameOver" class="overlay">
+      <div class="glass-panel modal-panel gameover-panel">
+        <div class="badge-fail">SOLENOID DISRUPTED</div>
+        <h2>GAME OVER</h2>
+        <p id="gameOverReason" class="modal-sub">Energy depleted before completing all pin-locks.</p>
+        <div class="modal-buttons">
+          <button id="btnRetry" class="btn btn-primary">RETRY LEVEL (R / ENTER)</button>
+          <button id="btnGameOverMenu" class="btn btn-outline">MAIN MENU (ESC)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL VICTORY OVERLAY -->
+    <section id="screenVictory" class="overlay">
+      <div class="glass-panel victory-panel">
+        <div class="badge-victory">ALL 15 ROSE WINDOWS HARMONIZED</div>
+        <h1 class="victory-title">KALEIDO MASTER</h1>
+        <p class="modal-sub">You have mastered every symmetry shard, mirror maze, and cosmic tide!</p>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">TOTAL SCORE</span>
+            <span id="victoryScore" class="stat-val">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">COMPLETED</span>
+            <span class="stat-val">15 / 15</span>
+          </div>
+        </div>
+        <div id="victoryLevelsGrid" class="victory-levels-grid"></div>
+        <div class="modal-buttons">
+          <button id="btnVictoryReplay" class="btn btn-primary">PLAY AGAIN</button>
+          <button id="btnVictoryMenu" class="btn btn-outline">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/audio.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
