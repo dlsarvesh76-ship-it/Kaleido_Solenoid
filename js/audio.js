@@ -29,6 +29,11 @@
       }
     }
 
+    /** Returns true when both SFX and music are disabled. */
+    isMuted() {
+      return !this.sfxEnabled && !this.musicEnabled;
+    }
+
     setSfx(enabled) {
       this.sfxEnabled = Boolean(enabled);
     }
