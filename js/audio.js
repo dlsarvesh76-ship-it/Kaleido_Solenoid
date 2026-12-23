@@ -2,6 +2,9 @@
 (function (global) {
   'use strict';
 
+  /**
+   * Procedural Web Audio synthesizer for SFX and ambient space music.
+   */
   class SoundEngine {
     constructor() {
       this.ctx = null;
@@ -13,6 +16,7 @@
       this.stepIndex = 0;
     }
 
+    /** Lazily initializes or resumes the AudioContext on user gesture. */
     init() {
       if (!this.ctx) {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
