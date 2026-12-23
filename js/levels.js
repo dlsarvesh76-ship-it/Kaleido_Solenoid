@@ -1,4 +1,8 @@
-/* 15 Progressively Challenging Levels for Kaleido Solenoid */
+/**
+ * 15 Progressively Challenging Levels for Kaleido Solenoid.
+ * Coordinates are normalized relative to the rose window radius (R = 1.0),
+ * with angles in degrees (0 = East, 90 = South, -90 = North, 180 = West).
+ */
 (function (global) {
   'use strict';
 
