@@ -703,3 +703,16 @@ button:focus-visible {
   outline: 2px solid var(--neon-gold);
   outline-offset: 2px;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .emblem-ring.r1,
+  .emblem-ring.r2,
+  .glass-panel {
+    animation: none;
+  }
+  .btn,
+  .pulse-btn,
+  .level-card {
+    transition: none;
+  }
+}
