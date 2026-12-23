@@ -391,6 +391,7 @@
     // LEVEL 13 – Shattered Rose
     {
       id: 13,
+      tier: 'Mastery',
       name: 'Shattered Rose',
       subtitle: 'Reposition & Dodge Obstacles',
       hint: 'Drag the misaligned shards into clear lanes and avoid the orbiting dark-matter blocks!',
@@ -425,6 +426,7 @@
     // LEVEL 14 – Solenoid Overload
     {
       id: 14,
+      tier: 'Mastery',
       name: 'Solenoid Overload',
       subtitle: 'High-Precision Sequence',
       hint: 'Rapid tide flips, limited energy (80), and moving obstacles. Stay sharp!',
@@ -459,6 +461,7 @@
     // LEVEL 15 – Kaleido Master (Final Boss Puzzle)
     {
       id: 15,
+      tier: 'Mastery',
       name: 'Kaleido Master',
       subtitle: 'Final Rose-Window Mastery',
       hint: 'Master all mechanics: rotating targets, split lanes, alternating tides & 5 sequential locks!',
