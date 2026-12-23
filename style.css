@@ -716,3 +716,17 @@ button:focus-visible {
     transition: none;
   }
 }
+
+/* ================= CUSTOM SCROLLBAR ================= */
+.levels-grid::-webkit-scrollbar,
+.instructions-content::-webkit-scrollbar,
+.victory-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.levels-grid::-webkit-scrollbar-thumb,
+.instructions-content::-webkit-scrollbar-thumb,
+.victory-panel::-webkit-scrollbar-thumb {
+  background: rgba(0, 229, 255, 0.35);
+  border-radius: 999px;
+}
