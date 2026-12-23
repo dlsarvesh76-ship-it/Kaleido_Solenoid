@@ -134,6 +134,7 @@
       });
     }
 
+    /** Starts the procedural ambient cosmic synth pad loop. */
     startMusic() {
       if (!this.musicEnabled || this.musicRunning) return;
       this.init();
@@ -176,6 +177,7 @@
       this.musicInterval = setInterval(scheduleNote, 1800);
     }
 
+    /** Stops the procedural ambient music loop. */
     stopMusic() {
       this.musicRunning = false;
       if (this.musicInterval) {
