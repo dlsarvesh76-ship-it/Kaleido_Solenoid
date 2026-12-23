@@ -10,6 +10,7 @@
     // LEVEL 1 – First Light
     {
       id: 1,
+      tier: 'Tutorial',
       name: 'First Light',
       subtitle: 'Tutorial: Aim & Pulse',
       hint: 'Click the cyan shard or use ◀/▶ to aim at Target 1, then press SPACE to fire!',
@@ -36,6 +37,7 @@
     // LEVEL 2 – Twin Shards
     {
       id: 2,
+      tier: 'Tutorial',
       name: 'Twin Shards',
       subtitle: 'Sequential Activation',
       hint: 'Activate Target 1 first, then select the second shard (or aim) to hit Target 2!',
@@ -64,6 +66,7 @@
     // LEVEL 3 – Symmetry Challenge
     {
       id: 3,
+      tier: 'Tutorial',
       name: 'Symmetry Challenge',
       subtitle: 'Tri-Axis Alignment',
       hint: 'Align your shards along the glowing symmetry axes to strike Targets 1 → 2 → 3.',
@@ -97,6 +100,7 @@
     // LEVEL 4 – Ebb Current
     {
       id: 4,
+      tier: 'Tide',
       name: 'Ebb Current',
       subtitle: 'Clockwise Tide Drift',
       hint: 'EBB Tide curves pulses clockwise! Aim slightly counter-clockwise of each target.',
@@ -126,6 +130,7 @@
     // LEVEL 5 – Flood Current
     {
       id: 5,
+      tier: 'Tide',
       name: 'Flood Current',
       subtitle: 'Counter-Clockwise Drift',
       hint: 'FLOOD Tide reverses the drift counter-clockwise! Compensate clockwise.',
@@ -157,6 +162,7 @@
     // LEVEL 6 – Double Lock
     {
       id: 6,
+      tier: 'Tide',
       name: 'Double Lock',
       subtitle: 'Two Sequential Groups',
       hint: 'Unlock Group A (1, 2) then Group B (3, 4) before time runs out!',
