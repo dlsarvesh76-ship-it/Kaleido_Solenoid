@@ -15,6 +15,7 @@
     VICTORY: 'VICTORY'
   };
 
+  /** Normalizes an angle in degrees to (-180, 180]. */
   function normalizeDeg(deg) {
     let d = deg % 360;
     if (d > 180) d -= 360;
@@ -22,10 +23,12 @@
     return d;
   }
 
+  /** Clamps a numeric value between min and max. */
   function clamp(val, min, max) {
     return Math.max(min, Math.min(max, val));
   }
 
+  /** Formats seconds as MM:SS. */
   function formatTime(sec) {
     const s = Math.max(0, Math.ceil(sec));
     const m = Math.floor(s / 60);
