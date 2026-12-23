@@ -1,0 +1,10 @@
+{
+  "name": "kaleido-solenoid",
+  "version": "1.0.0",
+  "description": "2D HTML5 Canvas space puzzle game set inside cosmic stained-glass rose windows",
+  "private": true,
+  "scripts": {
+    "test": "node tests/verify-levels.js"
+  },
+  "license": "MIT"
+}
