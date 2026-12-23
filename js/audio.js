@@ -42,6 +42,15 @@
       }
     }
 
+    /**
+     * Plays a synthesized oscillator tone with optional frequency sweep.
+     * @param {number} freq - Starting frequency in Hz.
+     * @param {number} duration - Duration in seconds.
+     * @param {OscillatorType} [type='sine'] - Oscillator waveform.
+     * @param {number} [gainVal=0.14] - Peak gain level.
+     * @param {number|null} [freqEnd=null] - Target frequency for exponential ramp.
+     * @param {number} [delay=0] - Start delay in seconds.
+     */
     _playTone(freq, duration, type = 'sine', gainVal = 0.14, freqEnd = null, delay = 0) {
       if (!this.sfxEnabled) return;
       this.init();
