@@ -196,6 +196,7 @@
     // LEVEL 7 – Split Lanes
     {
       id: 7,
+      tier: 'Symmetry',
       name: 'Split Lanes',
       subtitle: 'Inner & Outer Conduit Lanes',
       hint: 'Use ▲/▼ or drag shards across the Inner & Outer lanes to bypass the divider ring!',
@@ -229,6 +230,7 @@
     // LEVEL 8 – Rotating Symmetry
     {
       id: 8,
+      tier: 'Symmetry',
       name: 'Rotating Symmetry',
       subtitle: 'Dynamic Rose Orbit',
       hint: 'Targets and symmetry axes rotate! Time your shard alignment with the moving targets.',
@@ -258,6 +260,7 @@
     // LEVEL 9 – Energy Management
     {
       id: 9,
+      tier: 'Symmetry',
       name: 'Energy Management',
       subtitle: 'Limited Solenoid Reserve',
       hint: 'Only 65 Energy! Each pulse costs 15 and misses cost 15. Aim carefully before firing!',
@@ -289,6 +292,7 @@
     // LEVEL 10 – Rapid Pulse
     {
       id: 10,
+      tier: 'Rapid',
       name: 'Rapid Pulse',
       subtitle: 'Fast Tide Reversals',
       hint: 'Tide flips every 7 seconds! Watch the tide bar and fire rapid rhythmic pulses.',
@@ -319,6 +323,7 @@
     // LEVEL 11 – Mirror Maze
     {
       id: 11,
+      tier: 'Rapid',
       name: 'Mirror Maze',
       subtitle: 'Prism Bounce Routing',
       hint: 'Bounce pulses off the golden Mirror Shard to reach targets shielded behind barriers!',
@@ -352,6 +357,7 @@
     // LEVEL 12 – Dual Tide
     {
       id: 12,
+      tier: 'Rapid',
       name: 'Dual Tide',
       subtitle: 'Split Lanes + Alternating Tides',
       hint: 'Synchronize Inner & Outer lanes while Ebb & Flood alternate every 6 seconds!',
