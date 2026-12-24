@@ -11,6 +11,7 @@ A 2D HTML5 Canvas space puzzle game set inside futuristic stained-glass rose win
 - **Enter**: Start game or continue
 - **P**: Pause / resume
 - **R**: Restart current level
+- **M**: Mute / unmute sound
 - **Esc**: Return to main menu
 - **Mouse / Touch**: Click shards to select, drag to reposition, drag the golden handle (or scroll wheel) to rotate, click **ACTIVATE PULSE** to fire.
 
