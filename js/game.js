@@ -536,6 +536,11 @@
         return;
       }
 
+      if (e.code === 'KeyM') {
+        this._toggleAllSound();
+        return;
+      }
+
       if (this.state !== STATE.PLAYING) return;
 
       if (e.code === 'Space') {
