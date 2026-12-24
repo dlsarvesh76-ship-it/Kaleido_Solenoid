@@ -537,6 +537,14 @@ html, body {
   color: var(--neon-cyan);
 }
 
+.level-tier {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--neon-purple);
+  font-weight: 700;
+}
+
 .level-card.completed .level-num {
   color: var(--neon-gold);
 }
