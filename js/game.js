@@ -1028,6 +1028,7 @@
     }
 
     // ================= RENDERING =================
+    /** Main canvas render pass for background, rose window, entities, and effects. */
     _render() {
       const ctx = this.ctx;
       ctx.save();
@@ -1128,6 +1129,7 @@
       ctx.restore();
     }
 
+    /** Renders the concentric stained-glass rose window and symmetry axes. */
     _renderRoseWindow(ctx) {
       const cfg = this.levelConfig;
       const R = this.roseRadius;
@@ -1302,6 +1304,7 @@
       ctx.restore();
     }
 
+    /** Renders all pin-lock targets with active/locked/completed states. */
     _renderTargets(ctx) {
       const R = this.roseRadius;
       for (const t of this.targets) {
@@ -1375,6 +1378,7 @@
       }
     }
 
+    /** Renders movable symmetry shards and the selected shard's rotation handle. */
     _renderShards(ctx) {
       this.shards.forEach((s, idx) => {
         const pos = this._getShardScreenPos(s);
