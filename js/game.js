@@ -650,6 +650,7 @@
     }
 
     // ================= SOLENOID PULSE MECHANIC =================
+    /** Fires a solenoid energy pulse from the currently selected shard. */
     firePulse() {
       if (this.state !== STATE.PLAYING || this.shards.length === 0) return;
       const cost = this.levelConfig.pulseCost;
@@ -760,6 +761,7 @@
       }
     }
 
+    /** Advances timers, tides, pulses, and collision checks during gameplay. */
     _updatePlaying(dt) {
       const cfg = this.levelConfig;
 
@@ -961,6 +963,7 @@
       this._updateHUD();
     }
 
+    /** Returns true if a pulse segment intersects any arc, radial, or moving barrier. */
     _checkBarrierCollision(x1, y1, x2, y2) {
       const rPrev = Math.hypot(x1, y1);
       const rCurr = Math.hypot(x2, y2);
