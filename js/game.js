@@ -495,6 +495,7 @@
     }
 
     // ================= INPUT HANDLING =================
+    /** Handles global keyboard shortcuts and held movement keys. */
     _onKeyDown(e) {
       if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Space'].includes(e.code)) {
         e.preventDefault();
@@ -581,6 +582,7 @@
       };
     }
 
+    /** Selects a shard or initiates drag/rotation on pointer down. */
     _onPointerDown(e) {
       if (this.state !== STATE.PLAYING) return;
       const rect = this.canvas.getBoundingClientRect();
@@ -611,6 +613,7 @@
       }
     }
 
+    /** Updates shard position or aim angle while dragging. */
     _onPointerMove(e) {
       if (this.state !== STATE.PLAYING || !this.dragMode || this.dragShardIndex < 0) return;
       const rect = this.canvas.getBoundingClientRect();
@@ -635,6 +638,7 @@
       this.dragShardIndex = -1;
     }
 
+    /** Rotates the selected shard on mouse wheel scroll. */
     _onWheel(e) {
       if (this.state !== STATE.PLAYING || this.shards.length === 0) return;
       e.preventDefault();
