@@ -336,6 +336,7 @@
         card.className = `level-card${unlocked ? '' : ' locked'}${completed ? ' completed' : ''}`;
         card.disabled = !unlocked;
         card.innerHTML = `
+          <span class="level-tier">${lvl.tier || 'Sector'}</span>
           <span class="level-num">${unlocked ? lvl.id : '🔒'}</span>
           <span class="level-title">${lvl.name}</span>
           <span class="level-meta">${completed ? `★ Best ${best}` : lvl.subtitle}</span>
