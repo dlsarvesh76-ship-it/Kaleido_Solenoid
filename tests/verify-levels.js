@@ -97,6 +97,9 @@ if (!Array.isArray(levels) || levels.length !== 15) {
 }
 
 for (const lvl of levels) {
+  if (!lvl.tier || typeof lvl.tier !== 'string') {
+    throw new Error(`Level ${lvl.id} is missing tier metadata`);
+  }
   const minCost = lvl.targets.length * lvl.pulseCost;
   if (lvl.maxEnergy < minCost) {
     throw new Error(`Level ${lvl.id} has insufficient energy (${lvl.maxEnergy} < ${minCost})`);
