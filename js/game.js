@@ -352,6 +352,7 @@
     }
 
     // ================= LEVEL LIFECYCLE =================
+    /** Initializes and starts the level at the given 0-based index. */
     startLevel(index) {
       if (index < 0 || index >= this.levels.length) return;
       this.currentLevelIndex = index;
@@ -407,10 +408,12 @@
       this._updateHUD();
     }
 
+    /** Restarts the currently active level. */
     restartLevel() {
       this.startLevel(this.currentLevelIndex);
     }
 
+    /** Advances to the next level or triggers final victory. */
     nextLevel() {
       if (this.currentLevelIndex + 1 < this.levels.length) {
         this.startLevel(this.currentLevelIndex + 1);
@@ -419,6 +422,7 @@
       }
     }
 
+    /** Toggles between PLAYING and PAUSED states. */
     togglePause() {
       if (this.state === STATE.PLAYING) {
         this.state = STATE.PAUSED;
@@ -430,6 +434,7 @@
       }
     }
 
+    /** Exits gameplay and returns to the main menu overlay. */
     returnToMenu() {
       this.state = STATE.MENU;
       this.el.hud.classList.add('hidden');
